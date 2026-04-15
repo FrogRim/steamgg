@@ -4,14 +4,14 @@ import jakarta.persistence.*;
 import java.util.List;
 
 @Entity
-public class Games {
+public class Game {
     @Id
     private String id;
 
     private String title;
     private String genre;
 
-    @ElementCollection // 간단한 문자열 리스트 저장
+    @ElementCollection
     private List<String> tags;
 
     private String coverImageUrl;
@@ -20,19 +20,16 @@ public class Games {
     private String priceLabel;
     private String shortDescription;
 
-    @Column(columnDefinition = "TEXT") // 긴 문장 저장용
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     private String purchaseUrl;
 
-    // 기본 생성자 필수
-    public Games() {}
+    public Game() {}
 
-    // 편의를 위한 생성자
-// 모든 필드를 채우는 생성자 (데이터 입력 편의용)
-    public Games(String id, String title, String genre, List<String> tags, String coverImageUrl,
-                 double rating, int popularity, String priceLabel, String shortDescription,
-                 String description, String purchaseUrl) {
+    public Game(String id, String title, String genre, List<String> tags, String coverImageUrl,
+                double rating, int popularity, String priceLabel, String shortDescription,
+                String description, String purchaseUrl) {
         this.id = id;
         this.title = title;
         this.genre = genre;
@@ -46,7 +43,6 @@ public class Games {
         this.purchaseUrl = purchaseUrl;
     }
 
-    // Getter (프론트엔드 JSON 변환을 위해 필수)
     public String getId() { return id; }
     public String getTitle() { return title; }
     public String getGenre() { return genre; }
